@@ -11,7 +11,7 @@ const todoSchema = new mongoose.Schema({
     },
     isCompleted:{
         type:Boolean,
-        requied:true,
+        required:true,
         default:false
     }
 },{timestamps:true})

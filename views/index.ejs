@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo List</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1>My Todo List</h1>
+
+        <form class="todo-form" action="/todos" method="POST">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" required maxlength="200">
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" required></textarea>
+
+            <button type="submit">Add todo</button>
+        </form>
+
+        <% if (error) { %>
+            <p class="error" role="alert"><%= error %></p>
+        <% } %>
+
+        <section aria-labelledby="todos-heading">
+            <h2 id="todos-heading">Todos</h2>
+            <% if (todos.length === 0) { %>
+                <p class="empty">No todos yet. Add one above.</p>
+            <% } else { %>
+                <ul class="todo-list">
+                    <% todos.forEach((todo) => { %>
+                        <li class="todo">
+                            <h3><%= todo.title %></h3>
+                            <p><%= todo.description %></p>
+                        </li>
+                    <% }) %>
+                </ul>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>
