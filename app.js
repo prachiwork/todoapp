@@ -18,38 +18,7 @@ app.use(express.urlencoded({ extended: true }))
 
 await connectDB()
 
-app.get('/', async (req, res, next) => {
-    try {
-        const todos = await Todo.find().sort({ createdAt: -1 }).lean()
-        res.render('index', { todos, error: null })
-    } catch (error) {
-        next(error)
-    }
-})
 
-app.post('/todos', async (req, res, next) => {
-    const title = typeof req.body.title === 'string' ? req.body.title.trim() : ''
-    const description = typeof req.body.description === 'string' ? req.body.description.trim() : ''
-
-    if (!title || !description) {
-        try {
-            const todos = await Todo.find().sort({ createdAt: -1 }).lean()
-            return res.status(400).render('index', {
-                todos,
-                error: 'Please enter both a title and a description.'
-            })
-        } catch (error) {
-            return next(error)
-        }
-    }
-
-    try {
-        await Todo.create({ title, description })
-        res.redirect('/')
-    } catch (error) {
-        next(error)
-    }
-})
 
 app.use((error, req, res, next) => {
     console.error(error)
