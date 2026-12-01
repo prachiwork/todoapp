@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import connectDB from './src/configs/db.configs.js'
 import Todo from './src/models/todo.model.js'
+import methodOverride from 'method-override'
 
 dns.setServers(['4.4.4.4', '8.8.8.8'])
 
@@ -15,8 +16,15 @@ app.set('view engine', 'ejs')
 app.set('views', path.join(__dirname, 'views'))
 app.use(express.static(path.join(__dirname, 'public')))
 app.use(express.urlencoded({ extended: true }))
+app.use(methodOverride('_method'))
 
 await connectDB()
+
+
+app.get('/',(req,res)=>{
+    res.render('home.ejs')
+})
+
 
 
 
